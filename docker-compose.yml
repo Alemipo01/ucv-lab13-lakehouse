@@ -1,0 +1,27 @@
+services:
+  floci:
+    image: floci/floci:latest
+    container_name: floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - ./data/floci:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  glue5:
+    image: public.ecr.aws/glue/aws-glue-libs:5
+    container_name: glue5
+    depends_on:
+      - floci
+    environment:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://floci:4566
+      AWS_ENDPOINT_URL_S3: http://floci:4566
+      AWS_ENDPOINT_URL_GLUE: http://floci:4566
+    volumes:
+      - ./pipelines:/home/glue_user/workspace/pipelines
+    working_dir: /home/glue_user/workspace
+    command: ["bash", "-lc", "sleep infinity"]
+

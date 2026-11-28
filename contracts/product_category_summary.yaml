@@ -1,0 +1,16 @@
+table: product_category_summary
+layer: gold
+columns:
+  - name: category
+    type: string
+    required: true
+  - name: product_count
+    type: long
+    required: true
+  - name: avg_price
+    type: double
+  - name: avg_stock
+    type: double
+quality_rules:
+  - category must be unique
+  - product_count must be greater than zero
